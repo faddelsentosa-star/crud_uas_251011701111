@@ -19,7 +19,7 @@ Aplikasi web perusahaan & katalog menu dessert **Luxury Corporate & Hospitality*
 ## Link Publik & Live Demo
 
 - **Repository GitHub (Public):** https://github.com/faddelsentosa-star/crud_uas_251011701111
-- **Live Deploy Wasmer Edge:** *(Menunggu deploy live via `wasmer deploy` — akan diperbarui segera setelah URL aktif)*
+- **Live Deploy Wasmer Edge (MySQL):** https://crud-uas-251011701111.wasmer.app
 
 ---
 
