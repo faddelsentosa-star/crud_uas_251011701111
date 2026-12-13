@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Models\CompanyProfile;
 use App\Models\ContactMessage;
+use App\Models\User;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -26,6 +28,23 @@ class AppServiceProvider extends ServiceProvider
     {
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
+
+            if (!$this->app->runningInConsole()) {
+                static $dbBootstrapped = false;
+                if (!$dbBootstrapped) {
+                    $dbBootstrapped = true;
+                    try {
+                        if (!Schema::hasTable('desserts') || !Schema::hasTable('api_tokens') || !Schema::hasTable('company_profiles')) {
+                            Artisan::call('migrate', ['--force' => true]);
+                        }
+                        if (Schema::hasTable('users') && User::query()->count() === 0) {
+                            Artisan::call('db:seed', ['--force' => true]);
+                        }
+                    } catch (\Throwable $e) {
+                        report($e);
+                    }
+                }
+            }
         }
 
         View::composer(['layouts.public', 'public.*', 'layouts.admin', 'admin.*', 'auth.login'], function ($view) {
