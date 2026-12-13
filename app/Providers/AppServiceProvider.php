@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\CompanyProfile;
 use App\Models\ContactMessage;
+use App\Models\Dessert;
 use App\Models\User;
+use Database\Seeders\DessertSeeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
@@ -34,11 +36,13 @@ class AppServiceProvider extends ServiceProvider
                 if (!$dbBootstrapped) {
                     $dbBootstrapped = true;
                     try {
-                        if (!Schema::hasTable('desserts') || !Schema::hasTable('api_tokens') || !Schema::hasTable('company_profiles')) {
+                        if (!Schema::hasTable('desserts') || !Schema::hasTable('api_tokens') || !Schema::hasTable('company_profiles') || !Schema::hasColumn('desserts', 'badge_label')) {
                             Artisan::call('migrate', ['--force' => true]);
                         }
                         if (Schema::hasTable('users') && User::query()->count() === 0) {
                             Artisan::call('db:seed', ['--force' => true]);
+                        } elseif (Schema::hasTable('desserts') && (Dessert::query()->count() < 12 || Dessert::query()->whereNull('badge_label')->exists())) {
+                            Artisan::call('db:seed', ['--class' => DessertSeeder::class, '--force' => true]);
                         }
                     } catch (\Throwable $e) {
                         report($e);

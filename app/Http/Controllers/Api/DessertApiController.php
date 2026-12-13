@@ -91,6 +91,10 @@ class DessertApiController extends Controller
             'komposisi' => ['required', 'string', 'min:10', 'max:2000'],
             'deskripsi_singkat' => ['nullable', 'string', 'max:255'],
             'status' => ['nullable', Rule::in(['Tersedia', 'Habis'])],
+            'porsi' => ['nullable', 'string', 'max:50'],
+            'kalori' => ['nullable', 'string', 'max:50'],
+            'ketahanan' => ['nullable', 'string', 'max:60'],
+            'badge_label' => ['nullable', 'string', 'max:50'],
             'gambar' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
             'nama_dessert.required' => 'Nama dessert wajib diisi.',
@@ -124,6 +128,12 @@ class DessertApiController extends Controller
             'komposisi' => $validated['komposisi'],
             'deskripsi_singkat' => $validated['deskripsi_singkat'] ?? null,
             'status' => $validated['status'] ?? 'Tersedia',
+            'porsi' => $validated['porsi'] ?? '1 Pax',
+            'kalori' => $validated['kalori'] ?? '320 kkal',
+            'ketahanan' => $validated['ketahanan'] ?? '2 Hari',
+            'badge_label' => $validated['badge_label'] ?? 'Signature',
+            'rating' => 4.9,
+            'jumlah_ulasan' => 1,
             'gambar' => $filename,
         ]);
 
@@ -156,6 +166,10 @@ class DessertApiController extends Controller
             'komposisi' => ['sometimes', 'required', 'string', 'min:10', 'max:2000'],
             'deskripsi_singkat' => ['nullable', 'string', 'max:255'],
             'status' => ['sometimes', 'required', Rule::in(['Tersedia', 'Habis'])],
+            'porsi' => ['nullable', 'string', 'max:50'],
+            'kalori' => ['nullable', 'string', 'max:50'],
+            'ketahanan' => ['nullable', 'string', 'max:60'],
+            'badge_label' => ['nullable', 'string', 'max:50'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
             'nama_dessert.min' => 'Nama dessert minimal 3 karakter.',
@@ -234,6 +248,7 @@ class DessertApiController extends Controller
     {
         return [
             'id_dessert' => $dessert->id_dessert,
+            'kode_dessert' => $dessert->kode_dessert,
             'nama_dessert' => $dessert->nama_dessert,
             'kategori' => $dessert->kategori,
             'harga' => (int) $dessert->harga,
@@ -241,6 +256,12 @@ class DessertApiController extends Controller
             'komposisi' => $dessert->komposisi,
             'deskripsi_singkat' => $dessert->deskripsi_singkat,
             'status' => $dessert->status,
+            'porsi' => $dessert->porsi ?? '1 Pax',
+            'kalori' => $dessert->kalori ?? '320 kkal',
+            'ketahanan' => $dessert->ketahanan ?? '2 Hari',
+            'rating' => (float) ($dessert->rating ?? 4.9),
+            'jumlah_ulasan' => (int) ($dessert->jumlah_ulasan ?? 85),
+            'badge_label' => $dessert->badge_label ?? 'Signature',
             'gambar' => $dessert->gambar,
             'gambar_url' => url('uploads/desserts/' . $dessert->gambar),
             'created_at' => $dessert->created_at?->toIso8601String(),

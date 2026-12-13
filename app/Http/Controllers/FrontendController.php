@@ -18,7 +18,7 @@ class FrontendController extends Controller
     public function index(): View
     {
         $companyProfile = CompanyProfile::current();
-        $signatureDesserts = Dessert::query()->orderByDesc('id_dessert')->take(6)->get();
+        $signatureDesserts = Dessert::query()->orderBy('id_dessert')->take(6)->get();
         $allDesserts = Dessert::query()->get();
 
         $totalMenus = $allDesserts->count();
@@ -142,13 +142,7 @@ class FrontendController extends Controller
     public function gallery(Request $request): View
     {
         $selectedCategory = trim((string) $request->query('kategori', ''));
-        $query = Dessert::query()->orderByDesc('id_dessert');
-
-        if ($selectedCategory !== '' && $selectedCategory !== 'Semua') {
-            $query->where('kategori', $selectedCategory);
-        }
-
-        $desserts = $query->get();
+        $desserts = Dessert::query()->orderBy('id_dessert')->get();
         $categories = Dessert::CATEGORIES;
 
         return view('public.gallery', compact('desserts', 'categories', 'selectedCategory'));
@@ -157,11 +151,12 @@ class FrontendController extends Controller
     /**
      * Halaman Kontak & Reservasi (/contact).
      */
-    public function contact(): View
+    public function contact(Request $request): View
     {
         $companyProfile = CompanyProfile::current();
+        $prefillMenu = trim((string) $request->query('menu', ''));
 
-        return view('public.contact', compact('companyProfile'));
+        return view('public.contact', compact('companyProfile', 'prefillMenu'));
     }
 
     /**

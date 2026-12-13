@@ -139,44 +139,11 @@
                 <div class="creme-slider-track" id="homeDessertSlider">
                     @foreach($signatureDesserts as $dessert)
                         <div class="creme-slider-slide">
-                            <article class="dessert-card">
-                                <div class="dessert-thumb-wrap">
-                                    <img src="{{ asset('uploads/desserts/' . $dessert->gambar) }}"
-                                         alt="{{ $dessert->nama_dessert }}"
-                                         loading="lazy">
-                                    <span class="floating-cat-badge">{{ $dessert->kategori }}</span>
-                                    <span class="floating-status-badge {{ $dessert->status === 'Tersedia' ? 'badge-tersedia' : 'badge-habis' }}">
-                                        {{ $dessert->status }}
-                                    </span>
-                                    <span class="slide-number-badge">{{ str_pad((string) ($loop->index + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                </div>
-
-                                <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
-                                    <h3 class="fs-5 fw-bold mb-1">{{ $dessert->nama_dessert }}</h3>
-                                    <div class="dessert-price mb-2">{{ $dessert->formatted_harga }}</div>
-                                    <p class="dessert-comp-snippet mb-4">{{ $dessert->komposisi }}</p>
-
-                                    <div class="mt-auto d-flex gap-2">
-                                        <button type="button"
-                                                class="btn btn-creme-outline flex-grow-1 btn-detail-dessert"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#dessertDetailModal"
-                                                data-id="{{ $dessert->id_dessert }}"
-                                                data-nama="{{ $dessert->nama_dessert }}"
-                                                data-kategori="{{ $dessert->kategori }}"
-                                                data-harga="{{ $dessert->formatted_harga }}"
-                                                data-status="{{ $dessert->status }}"
-                                                data-deskripsi="{{ $dessert->deskripsi_singkat ?: 'Kreasi signature Crème & Co. Patisserie yang dibuat segar setiap hari.' }}"
-                                                data-komposisi="{{ $dessert->komposisi }}"
-                                                data-gambar="{{ asset('uploads/desserts/' . $dessert->gambar) }}">
-                                            <i class="bi bi-eye me-1"></i> Quick View
-                                        </button>
-                                        <a href="{{ route('menu.show', $dessert->id_dessert) }}" class="btn btn-creme-espresso px-3" title="Halaman Detail Lengkap">
-                                            <i class="bi bi-arrow-up-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </article>
+                            @include('public.partials.dessert-card', [
+                                'dessert' => $dessert,
+                                'slideNumber' => $loop->iteration,
+                                'showLightboxBtn' => false,
+                            ])
                         </div>
                     @endforeach
                 </div>

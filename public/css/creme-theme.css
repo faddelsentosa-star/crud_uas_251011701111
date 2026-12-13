@@ -1063,3 +1063,104 @@ h1, h2, h3, h4, .font-serif {
     border-radius: 999px;
     border: 1px solid rgba(217, 179, 130, 0.45);
 }
+
+/* Rich Product Card Badges & Spec Bar */
+.badge-featured-label {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    background: linear-gradient(135deg, var(--creme-caramel) 0%, #A8623C 100%);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 12px rgba(43, 29, 25, 0.22);
+}
+
+.btn-lightbox-zoom {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 3.65rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(237, 228, 216, 0.9);
+    background-color: rgba(255, 255, 255, 0.94);
+    color: var(--creme-espresso);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-lightbox-zoom:hover {
+    background-color: var(--creme-espresso);
+    color: var(--creme-gold);
+    border-color: var(--creme-espresso);
+}
+
+.spec-meta-bar {
+    background-color: var(--creme-bg);
+    border: 1px solid var(--creme-border);
+    border-radius: 10px;
+    padding: 0.48rem 0.7rem;
+    font-size: 0.76rem;
+    color: var(--creme-muted);
+    line-height: 1.45;
+}
+
+.rating-line {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--creme-espresso);
+}
+
+/* 6-per-Slide Gallery Carousel */
+.gallery-carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    touch-action: pan-y;
+}
+
+.gallery-carousel-track {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.gallery-slide-page {
+    flex: 0 0 100%;
+    min-width: 100%;
+    padding: 0.25rem 0.1rem;
+}
+
+.slide-page-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 0.7rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--creme-border);
+    background-color: var(--creme-surface);
+    color: var(--creme-espresso);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slide-page-btn:hover {
+    border-color: var(--creme-caramel);
+    color: var(--creme-caramel);
+}
+
+.slide-page-btn.active {
+    background-color: var(--creme-espresso);
+    border-color: var(--creme-espresso);
+    color: var(--creme-gold);
+    box-shadow: var(--shadow-subtle);
+}

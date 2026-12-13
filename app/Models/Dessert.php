@@ -27,6 +27,12 @@ class Dessert extends Model
         'kategori',
         'deskripsi_singkat',
         'status',
+        'porsi',
+        'kalori',
+        'ketahanan',
+        'rating',
+        'jumlah_ulasan',
+        'badge_label',
     ];
 
     /**
@@ -34,6 +40,8 @@ class Dessert extends Model
      */
     protected $casts = [
         'harga' => 'integer',
+        'rating' => 'float',
+        'jumlah_ulasan' => 'integer',
     ];
 
     /**
@@ -46,6 +54,25 @@ class Dessert extends Model
         'Choux & Eclair',
         'Gelato & Panna Cotta',
     ];
+
+    /**
+     * Pilihan badge label unggulan.
+     */
+    public const BADGE_LABELS = [
+        'Signature',
+        'Best Seller',
+        'Terpopuler',
+        'Rekomendasi',
+        'Menu Baru',
+    ];
+
+    /**
+     * Format kode produk DS-XX.
+     */
+    public function getKodeDessertAttribute(): string
+    {
+        return 'DS-' . str_pad((string) $this->id_dessert, 2, '0', STR_PAD_LEFT);
+    }
 
     /**
      * Format harga dalam mata uang Rupiah.

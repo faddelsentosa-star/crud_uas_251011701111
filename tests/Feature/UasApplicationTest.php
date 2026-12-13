@@ -455,4 +455,46 @@ class UasApplicationTest extends TestCase
             ->getJson('/api/me')
             ->assertStatus(401);
     }
+
+    public function test_twelve_desserts_detail_fields_gallery_slides_and_contact_prefill(): void
+    {
+        $this->assertSame(12, Dessert::query()->count());
+
+        // All 12 menu detail pages return 200 OK
+        foreach (Dessert::query()->orderBy('id_dessert')->get() as $dessert) {
+            $this->get('/menu/' . $dessert->id_dessert)
+                ->assertStatus(200)
+                ->assertSee($dessert->nama_dessert)
+                ->assertSee($dessert->porsi)
+                ->assertSee($dessert->kalori)
+                ->assertSee($dessert->ketahanan)
+                ->assertSee($dessert->badge_label);
+        }
+
+        // Gallery renders 2 slides (6 per slide) and rich details
+        $gallery = $this->get('/gallery');
+        $gallery->assertStatus(200)
+            ->assertSee('Slide 01 / 02')
+            ->assertSee('Salted Caramel Mille-Feuille')
+            ->assertSee('Dark Chocolate Lava Cake')
+            ->assertSee('Detail Lengkap')
+            ->assertSee('Pesan Sekarang');
+
+        // Contact pre-fill via ?menu=
+        $this->get('/contact?menu=' . urlencode('Burnt Basque Cheesecake'))
+            ->assertStatus(200)
+            ->assertSee('Pemesanan Menu: Burnt Basque Cheesecake');
+
+        // REST API returns 12 items with detail fields
+        $apiRes = $this->getJson('/api/desserts');
+        $apiRes->assertStatus(200)
+            ->assertJsonPath('success', true)
+            ->assertJsonCount(12, 'data')
+            ->assertJsonFragment([
+                'nama_dessert' => 'Dark Chocolate Lava Cake',
+                'porsi' => '1 Pax (175g)',
+                'kalori' => '390 kkal',
+                'badge_label' => 'Terpopuler',
+            ]);
+    }
 }

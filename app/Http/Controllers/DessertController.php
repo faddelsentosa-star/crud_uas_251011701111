@@ -71,6 +71,12 @@ class DessertController extends Controller
             'komposisi' => $validated['komposisi'],
             'deskripsi_singkat' => $validated['deskripsi_singkat'] ?? null,
             'status' => $validated['status'],
+            'porsi' => !empty($validated['porsi']) ? $validated['porsi'] : '1 Pax',
+            'kalori' => !empty($validated['kalori']) ? $validated['kalori'] : '320 kkal',
+            'ketahanan' => !empty($validated['ketahanan']) ? $validated['ketahanan'] : '2 Hari',
+            'badge_label' => !empty($validated['badge_label']) ? $validated['badge_label'] : 'Signature',
+            'rating' => 4.9,
+            'jumlah_ulasan' => 1,
             'gambar' => $filename,
         ]);
 
@@ -120,6 +126,10 @@ class DessertController extends Controller
             'komposisi' => $validated['komposisi'],
             'deskripsi_singkat' => $validated['deskripsi_singkat'] ?? null,
             'status' => $validated['status'],
+            'porsi' => !empty($validated['porsi']) ? $validated['porsi'] : ($dessert->porsi ?? '1 Pax'),
+            'kalori' => !empty($validated['kalori']) ? $validated['kalori'] : ($dessert->kalori ?? '320 kkal'),
+            'ketahanan' => !empty($validated['ketahanan']) ? $validated['ketahanan'] : ($dessert->ketahanan ?? '2 Hari'),
+            'badge_label' => !empty($validated['badge_label']) ? $validated['badge_label'] : ($dessert->badge_label ?? 'Signature'),
             'gambar' => $filename,
         ]);
 
@@ -223,6 +233,10 @@ class DessertController extends Controller
             'komposisi' => ['required', 'string', 'min:10', 'max:2000'],
             'deskripsi_singkat' => ['nullable', 'string', 'max:255'],
             'status' => ['required', Rule::in(['Tersedia', 'Habis'])],
+            'porsi' => ['nullable', 'string', 'max:50'],
+            'kalori' => ['nullable', 'string', 'max:50'],
+            'ketahanan' => ['nullable', 'string', 'max:60'],
+            'badge_label' => ['nullable', 'string', 'max:50'],
             'gambar' => $gambarRules,
         ], [
             'nama_dessert.required' => 'Nama dessert wajib diisi.',

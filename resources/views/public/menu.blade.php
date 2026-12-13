@@ -77,8 +77,12 @@
                 </div>
             </form>
 
-            {{-- Numbered Swipe Showcase (01, 02, ...) --}}
+            {{-- Numbered Swipe Showcase (3 Produk per Slide: 4 Slide Penuh untuk 12 Menu) --}}
             @if($desserts->isNotEmpty())
+                @php
+                    $menuChunks = $desserts->chunk(3);
+                    $menuTotalSlides = $menuChunks->count();
+                @endphp
                 <div class="mb-5">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
@@ -86,10 +90,17 @@
                             <h2 class="fs-4 fw-bold mb-0">Swipe Showcase Bernomor</h2>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge-pastel-cat" id="menuSliderCounter">01 / {{ str_pad((string) $desserts->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                            <span class="badge-pastel-cat" id="menuSliderCounter">Slide 01 / {{ str_pad((string) $menuTotalSlides, 2, '0', STR_PAD_LEFT) }}</span>
                             <button type="button" class="slider-nav-btn" id="menuSliderPrev" aria-label="Menu Sebelumnya">
                                 <i class="bi bi-chevron-left"></i>
                             </button>
+                            <div class="d-none d-sm-flex gap-1" id="menuSlideDots">
+                                @for($ms = 1; $ms <= $menuTotalSlides; $ms++)
+                                    <button type="button" class="slide-page-btn menu-page-btn {{ $ms === 1 ? 'active' : '' }}" data-slide="{{ $ms - 1 }}" style="min-width: 34px; height: 34px; font-size: 0.8rem;">
+                                        {{ str_pad((string) $ms, 2, '0', STR_PAD_LEFT) }}
+                                    </button>
+                                @endfor
+                            </div>
                             <button type="button" class="slider-nav-btn" id="menuSliderNext" aria-label="Menu Berikutnya">
                                 <i class="bi bi-chevron-right"></i>
                             </button>
@@ -104,49 +115,25 @@
                             <i class="bi bi-chevron-right"></i>
                         </button>
 
-                        <div class="creme-slider-track" id="menuDessertSlider">
-                            @foreach($desserts as $dessert)
-                                <div class="creme-slider-slide">
-                                    <article class="dessert-card">
-                                        <div class="dessert-thumb-wrap">
-                                            <img src="{{ asset('uploads/desserts/' . $dessert->gambar) }}"
-                                                 alt="{{ $dessert->nama_dessert }}"
-                                                 loading="lazy">
-                                            <span class="floating-cat-badge">{{ $dessert->kategori }}</span>
-                                            <span class="floating-status-badge {{ $dessert->status === 'Tersedia' ? 'badge-tersedia' : 'badge-habis' }}">
-                                                {{ $dessert->status }}
-                                            </span>
-                                            <span class="slide-number-badge">{{ str_pad((string) ($loop->index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        <div class="gallery-carousel-viewport" id="menuViewport">
+                            <div class="gallery-carousel-track" id="menuDessertSlider">
+                                @foreach($menuChunks as $chunkIdx => $chunk)
+                                    <div class="gallery-slide-page">
+                                        <div class="row g-4">
+                                            @foreach($chunk as $dessert)
+                                                @php $num = ($chunkIdx * 3) + $loop->iteration; @endphp
+                                                <div class="col-12 col-md-6 col-lg-4">
+                                                    @include('public.partials.dessert-card', [
+                                                        'dessert' => $dessert,
+                                                        'slideNumber' => $num,
+                                                        'showLightboxBtn' => false,
+                                                    ])
+                                                </div>
+                                            @endforeach
                                         </div>
-
-                                        <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
-                                            <h3 class="fs-5 fw-bold mb-1">{{ $dessert->nama_dessert }}</h3>
-                                            <div class="dessert-price mb-2">{{ $dessert->formatted_harga }}</div>
-                                            <p class="dessert-comp-snippet mb-3">{{ $dessert->komposisi }}</p>
-
-                                            <div class="mt-auto d-flex gap-2">
-                                                <button type="button"
-                                                        class="btn btn-creme-outline flex-grow-1 btn-detail-dessert"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#dessertDetailModal"
-                                                        data-id="{{ $dessert->id_dessert }}"
-                                                        data-nama="{{ $dessert->nama_dessert }}"
-                                                        data-kategori="{{ $dessert->kategori }}"
-                                                        data-harga="{{ $dessert->formatted_harga }}"
-                                                        data-status="{{ $dessert->status }}"
-                                                        data-deskripsi="{{ $dessert->deskripsi_singkat ?: 'Kreasi signature Crème & Co. Patisserie yang dibuat segar setiap hari.' }}"
-                                                        data-komposisi="{{ $dessert->komposisi }}"
-                                                        data-gambar="{{ asset('uploads/desserts/' . $dessert->gambar) }}">
-                                                    <i class="bi bi-eye me-1"></i> Quick View
-                                                </button>
-                                                <a href="{{ route('menu.show', $dessert->id_dessert) }}" class="btn btn-creme-espresso px-3" title="Detail Lengkap">
-                                                    <i class="bi bi-arrow-up-right"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </article>
-                                </div>
-                            @endforeach
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -158,47 +145,11 @@
                     <div class="col-12 col-md-6 col-lg-4 menu-card-item"
                          data-name="{{ strtolower($dessert->nama_dessert) }}"
                          data-comp="{{ strtolower($dessert->komposisi . ' ' . ($dessert->deskripsi_singkat ?? '')) }}">
-                        <article class="dessert-card">
-                            <div class="dessert-thumb-wrap">
-                                <img src="{{ asset('uploads/desserts/' . $dessert->gambar) }}"
-                                     alt="{{ $dessert->nama_dessert }}"
-                                     loading="lazy">
-                                <span class="floating-cat-badge">{{ $dessert->kategori }}</span>
-                                <span class="floating-status-badge {{ $dessert->status === 'Tersedia' ? 'badge-tersedia' : 'badge-habis' }}">
-                                    {{ $dessert->status }}
-                                </span>
-                                <span class="slide-number-badge">{{ str_pad((string) ($loop->index + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                            </div>
-
-                            <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                    <h3 class="fs-5 fw-bold mb-0">{{ $dessert->nama_dessert }}</h3>
-                                    <span class="small text-muted-warm">#{{ $dessert->id_dessert }}</span>
-                                </div>
-                                <div class="dessert-price mb-2">{{ $dessert->formatted_harga }}</div>
-                                <p class="dessert-comp-snippet mb-4">{{ $dessert->komposisi }}</p>
-
-                                <div class="mt-auto d-flex gap-2">
-                                    <button type="button"
-                                            class="btn btn-creme-outline flex-grow-1 btn-detail-dessert"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#dessertDetailModal"
-                                            data-id="{{ $dessert->id_dessert }}"
-                                            data-nama="{{ $dessert->nama_dessert }}"
-                                            data-kategori="{{ $dessert->kategori }}"
-                                            data-harga="{{ $dessert->formatted_harga }}"
-                                            data-status="{{ $dessert->status }}"
-                                            data-deskripsi="{{ $dessert->deskripsi_singkat ?: 'Kreasi signature Crème & Co. Patisserie yang dibuat segar setiap hari.' }}"
-                                            data-komposisi="{{ $dessert->komposisi }}"
-                                            data-gambar="{{ asset('uploads/desserts/' . $dessert->gambar) }}">
-                                        <i class="bi bi-eye me-1"></i> Detail Menu
-                                    </button>
-                                    <a href="{{ route('menu.show', $dessert->id_dessert) }}" class="btn btn-creme-espresso px-3" title="Buka Halaman /menu/{{ $dessert->id_dessert }}">
-                                        <i class="bi bi-arrow-up-right"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
+                        @include('public.partials.dessert-card', [
+                            'dessert' => $dessert,
+                            'slideNumber' => $loop->iteration,
+                            'showLightboxBtn' => false,
+                        ])
                     </div>
                 @empty
                     <div class="col-12">
@@ -232,30 +183,42 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    const viewport = document.getElementById('menuViewport');
     const track = document.getElementById('menuDessertSlider');
     const counter = document.getElementById('menuSliderCounter');
-    const total = {{ $desserts->count() }};
-    if (track && total > 0) {
-        const getStep = () => {
-            const firstSlide = track.querySelector('.creme-slider-slide');
-            return firstSlide ? firstSlide.getBoundingClientRect().width + 24 : 360;
+    const totalSlides = {{ isset($menuTotalSlides) ? $menuTotalSlides : 0 }};
+    if (track && totalSlides > 0) {
+        let cur = 0;
+        const go = (idx) => {
+            cur = (idx + totalSlides) % totalSlides;
+            track.style.transform = `translateX(-${cur * 100}%)`;
+            if (counter) {
+                counter.textContent = `Slide ${String(cur + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+            }
+            document.querySelectorAll('.menu-page-btn').forEach((b, i) => b.classList.toggle('active', i === cur));
         };
-        const updateCounter = () => {
-            if (!counter) return;
-            const idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / getStep()) + 1));
-            counter.textContent = String(idx).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-        };
-        const slideBy = (dir) => track.scrollBy({ left: dir * getStep(), behavior: 'smooth' });
 
         ['menuSliderPrev', 'menuSidePrev'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.addEventListener('click', () => slideBy(-1));
+            document.getElementById(id)?.addEventListener('click', () => go(cur - 1));
         });
         ['menuSliderNext', 'menuSideNext'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.addEventListener('click', () => slideBy(1));
+            document.getElementById(id)?.addEventListener('click', () => go(cur + 1));
         });
-        track.addEventListener('scroll', updateCounter, { passive: true });
+        document.querySelectorAll('.menu-page-btn').forEach(b => {
+            b.addEventListener('click', () => go(Number(b.dataset.slide)));
+        });
+
+        let startX = 0, dragging = false;
+        viewport?.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('a, button')) return;
+            startX = e.clientX; dragging = true;
+        });
+        viewport?.addEventListener('pointerup', (e) => {
+            if (!dragging) return;
+            dragging = false;
+            const d = e.clientX - startX;
+            if (Math.abs(d) > 45) go(d < 0 ? cur + 1 : cur - 1);
+        });
     }
 });
 </script>

@@ -114,7 +114,7 @@
                     @enderror
                 </div>
 
-                <div class="mb-4">
+                <div class="mb-3">
                     <label for="komposisi" class="form-label fw-semibold small">
                         Komposisi Bahan <span class="text-danger">*</span>
                     </label>
@@ -127,6 +127,39 @@
                     @error('komposisi')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <label for="porsi" class="form-label fw-semibold small">Porsi</label>
+                        <input type="text" name="porsi" id="porsi"
+                               value="{{ old('porsi', '1 Pax') }}"
+                               class="form-control creme-form-control @error('porsi') is-invalid @enderror">
+                        @error('porsi')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label for="kalori" class="form-label fw-semibold small">Kalori</label>
+                        <input type="text" name="kalori" id="kalori"
+                               value="{{ old('kalori', '320 kkal') }}"
+                               class="form-control creme-form-control @error('kalori') is-invalid @enderror">
+                        @error('kalori')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label for="ketahanan" class="form-label fw-semibold small">Ketahanan</label>
+                        <input type="text" name="ketahanan" id="ketahanan"
+                               value="{{ old('ketahanan', '2 Hari') }}"
+                               class="form-control creme-form-control @error('ketahanan') is-invalid @enderror">
+                        @error('ketahanan')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label for="badge_label" class="form-label fw-semibold small">Badge Label</label>
+                        <select name="badge_label" id="badge_label" class="form-select creme-form-select @error('badge_label') is-invalid @enderror">
+                            @foreach(\App\Models\Dessert::BADGE_LABELS as $lbl)
+                                <option value="{{ $lbl }}" {{ old('badge_label', 'Signature') === $lbl ? 'selected' : '' }}>{{ $lbl }}</option>
+                            @endforeach
+                        </select>
+                        @error('badge_label')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
                 </div>
 
                 <div class="d-flex flex-wrap gap-2">

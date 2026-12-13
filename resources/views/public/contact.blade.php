@@ -132,6 +132,13 @@
                                 </div>
                             </div>
 
+                            @php
+                                $defaultSubject = !empty($prefillMenu) ? 'Pemesanan Menu: ' . $prefillMenu : '';
+                                $defaultBody = !empty($prefillMenu)
+                                    ? 'Halo tim Crème & Co., saya tertarik memesan menu ' . $prefillMenu . '. Mohon informasi ketersediaan dan estimasi pengantaran.'
+                                    : '';
+                            @endphp
+
                             <div class="mb-3">
                                 <label for="subjek" class="form-label fw-semibold small">
                                     Subjek / Keperluan <span class="text-danger">*</span>
@@ -139,7 +146,7 @@
                                 <input type="text"
                                        name="subjek"
                                        id="subjek"
-                                       value="{{ old('subjek') }}"
+                                       value="{{ old('subjek', $defaultSubject) }}"
                                        class="form-control creme-form-control @error('subjek') is-invalid @enderror"
                                        placeholder="Contoh: Penawaran Corporate Catering 100 Pax"
                                        required>
@@ -157,7 +164,7 @@
                                           rows="5"
                                           class="form-control creme-form-control @error('pesan') is-invalid @enderror"
                                           placeholder="Ceritakan tanggal acara, estimasi jumlah tamu, atau menu dessert yang Anda minati..."
-                                          required>{{ old('pesan') }}</textarea>
+                                          required>{{ old('pesan', $defaultBody) }}</textarea>
                                 @error('pesan')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
