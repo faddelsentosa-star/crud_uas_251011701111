@@ -59,11 +59,10 @@ class FrontendController extends Controller
                 'bio' => 'Spesialis tempering cokelat couverture Belgia dan teknik laminasi mentega Prancis untuk menghasilkan tekstur croissant dan éclair sempurna.',
             ],
             [
-                'name' => 'Rafael Mahendra',
-                'role' => 'Director of Hospitality & Corporate Events',
-                'photo' => null,
-                'initials' => 'RM',
-                'bio' => 'Memastikan standar layanan butik, penyajian dessert table eksklusif, dan pengantaran corporate hampers berjalan presisi.',
+                'name' => 'Muhammad Fadel Sentosa',
+                'role' => 'Founder & Director of Hospitality (NIM 251011701111)',
+                'photo' => 'images/profile-fadel.jpg',
+                'bio' => 'Pendiri Crème & Co. Patisserie sekaligus mahasiswa Sistem Informasi UNPAM (03SIFM001) yang memadukan layanan hospitality premium dan inovasi sistem digital.',
             ],
         ];
 

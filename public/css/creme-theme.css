@@ -964,3 +964,102 @@ h1, h2, h3, h4, .font-serif {
     height: 100%;
     object-fit: cover;
 }
+
+/* ==========================================================================
+   Numbered Product Slider / Swipe Showcase (01, 02, ...)
+   ========================================================================== */
+.creme-slider-shell {
+    position: relative;
+}
+
+.creme-slider-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 0.35rem 0.15rem 1.25rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.creme-slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.creme-slider-slide {
+    flex: 0 0 calc(33.333% - 1rem);
+    scroll-snap-align: start;
+}
+
+@media (max-width: 991.98px) {
+    .creme-slider-slide {
+        flex: 0 0 calc(50% - 0.75rem);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .creme-slider-slide {
+        flex: 0 0 86%;
+    }
+}
+
+.slider-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--creme-surface);
+    border: 1.5px solid var(--creme-border);
+    color: var(--creme-espresso);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-subtle);
+    transition: all 0.22s ease;
+    cursor: pointer;
+}
+
+.slider-nav-btn:hover {
+    background-color: var(--creme-espresso);
+    border-color: var(--creme-espresso);
+    color: var(--creme-gold);
+}
+
+.slider-side-arrow {
+    position: absolute;
+    top: 44%;
+    transform: translateY(-50%);
+    z-index: 5;
+}
+
+.slider-side-prev {
+    left: -18px;
+}
+
+.slider-side-next {
+    right: -18px;
+}
+
+@media (max-width: 767.98px) {
+    .slider-side-prev {
+        left: 6px;
+    }
+    .slider-side-next {
+        right: 6px;
+    }
+}
+
+.slide-number-badge {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    background-color: rgba(43, 29, 25, 0.9);
+    color: var(--creme-gold);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 179, 130, 0.45);
+}

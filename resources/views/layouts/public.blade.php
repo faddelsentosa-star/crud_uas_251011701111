@@ -69,7 +69,11 @@
                         </li>
                     </ul>
 
-                    <div class="d-flex align-items-center mt-3 mt-lg-0">
+                    <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+                        <a href="{{ route('about') }}" class="d-none d-xl-inline-flex align-items-center gap-2 text-decoration-none px-2 py-1 rounded-pill border" style="background-color: var(--creme-bg); border-color: var(--creme-border) !important;" title="Muhammad Fadel Sentosa (Founder & Developer)">
+                            <img src="{{ asset('images/profile-fadel.jpg') }}" alt="Muhammad Fadel Sentosa" class="rounded-circle object-fit-cover" style="width: 28px; height: 28px; border: 1.5px solid var(--creme-gold);">
+                            <span class="small fw-semibold" style="color: var(--creme-espresso);">M. Fadel S.</span>
+                        </a>
                         @auth
                             <a href="{{ route('admin.dashboard') }}" class="btn btn-creme-espresso btn-pill px-4">
                                 <i class="bi bi-speedometer2 me-1"></i> Dashboard Admin

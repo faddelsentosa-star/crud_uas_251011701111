@@ -84,12 +84,9 @@ Seluruh endpoint mengembalikan format JSON seragam `{ "success": true/false, "me
 
 ---
 
-## Cara Deploy ke Wasmer Edge
+## Cara Deploy ke Wasmer Edge (Import GitHub + MySQL)
 
-Project sudah dilengkapi `wasmer.toml`, `app.yaml`, dan `database/database.sqlite` ter-seed:
-
-```bash
-wasmer login
-wasmer app secret create APP_KEY "$(php artisan key:generate --show)"
-wasmer deploy
-```
+1. Buka [Wasmer Dashboard](https://wasmer.io) → **Create app** → **Import from GitHub** (`faddelsentosa-star/crud_uas_251011701111`), pilih preset **Laravel**.
+2. Aktifkan **Enable Database → MySQL**.
+3. Set Environment Variables (`APP_NAME`, `APP_ENV=production`, `APP_KEY`, `APP_DEBUG=false`, `APP_URL`, `CACHE_STORE=database`, `SESSION_DRIVER=cookie`, `DB_CONNECTION=mysql`) dan tambahkan `DB_DATABASE` bernilai sama dengan `DB_NAME`.
+4. Jalankan `php artisan migrate:fresh --seed --force` ke MySQL Wasmer.

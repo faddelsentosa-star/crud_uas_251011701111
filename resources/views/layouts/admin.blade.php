@@ -124,10 +124,10 @@
                     <i class="bi bi-box-arrow-up-right"></i> Lihat Website
                 </a>
                 <a href="{{ route('admin.profile.edit') }}" class="d-flex align-items-center gap-2 px-3 py-1.5 rounded-pill border text-decoration-none" style="background-color: var(--creme-bg); border-color: var(--creme-border) !important; color: var(--creme-espresso);">
-                    <span class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold"
-                          style="width: 30px; height: 30px; background-color: var(--creme-caramel); font-size: 0.78rem;">
-                        {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
-                    </span>
+                    <img src="{{ asset('images/profile-fadel.jpg') }}"
+                         alt="{{ auth()->user()->name ?? 'Admin' }}"
+                         class="rounded-circle object-fit-cover"
+                         style="width: 30px; height: 30px; border: 1.5px solid var(--creme-gold);">
                     <span class="small fw-semibold d-none d-md-inline">{{ auth()->user()->name ?? 'Admin' }}</span>
                 </a>
             </div>

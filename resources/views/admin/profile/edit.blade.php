@@ -8,10 +8,10 @@
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="admin-card text-center">
-            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center text-white font-serif fw-bold"
-                 style="width: 88px; height: 88px; font-size: 2rem; background: linear-gradient(135deg, var(--creme-caramel) 0%, var(--creme-espresso) 100%);">
-                {{ strtoupper(substr($user->name, 0, 1)) }}
-            </div>
+            <img src="{{ asset('images/profile-fadel.jpg') }}"
+                 alt="{{ $user->name }}"
+                 class="rounded-circle mx-auto mb-3 object-fit-cover"
+                 style="width: 96px; height: 96px; border: 3px solid var(--creme-gold); box-shadow: var(--shadow-subtle);">
             <h2 class="fs-4 fw-bold mb-1">{{ $user->name }}</h2>
             <div class="small text-caramel fw-semibold mb-2">@ {{ $user->username }}</div>
             <div class="small text-muted-warm mb-3">{{ $user->email }}</div>
