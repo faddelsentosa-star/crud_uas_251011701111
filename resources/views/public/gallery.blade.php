@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let currentCategory = @json($selectedCategory ?: 'Semua');
     let currentSlide = 0;
-    let totalSlides = 1;
+    let totalSlides = Math.max(1, Math.ceil(sourceCards.length / PER_SLIDE));
     let activeTriggers = [];
     let currentLightboxIdx = 0;
 
