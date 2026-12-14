@@ -160,7 +160,11 @@ class UasApplicationTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Dashboard Overview')
             ->assertSee('Menu per Kategori')
-            ->assertSee('Pesan Belum Dibaca');
+            ->assertSee('Pesan Belum Dibaca')
+            ->assertSee('Profil Admin')
+            ->assertSee('Lihat Website')
+            ->assertSee('Keluar Admin')
+            ->assertDontSee('API Docs');
 
         $this->post('/logout')->assertRedirect('/login');
         $this->assertGuest();

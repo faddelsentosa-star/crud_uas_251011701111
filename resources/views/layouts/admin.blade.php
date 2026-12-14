@@ -79,10 +79,6 @@
                class="sidebar-nav-link {{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
                 <span class="nav-left"><i class="bi bi-person-gear"></i><span>Profil Admin</span></span>
             </a>
-            <a href="{{ route('admin.api-docs') }}"
-               class="sidebar-nav-link {{ request()->routeIs('admin.api-docs') ? 'active' : '' }}">
-                <span class="nav-left"><i class="bi bi-braces-asterisk"></i><span>API Docs</span></span>
-            </a>
             <a href="{{ route('home') }}" target="_blank" class="sidebar-nav-link">
                 <span class="nav-left"><i class="bi bi-globe2"></i><span>Lihat Website</span></span>
             </a>
